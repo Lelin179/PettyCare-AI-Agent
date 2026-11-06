@@ -1,0 +1,146 @@
+[
+  {
+    "from_table": "PettyCare_Cost_Data",
+    "from_column": "Report_Start_Date",
+    "to_table": "Calendar",
+    "to_column": "Date",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Cost_Data",
+    "from_column": "PlatformShopKey",
+    "to_table": "PlatformShop",
+    "to_column": "PlatformShopKey",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Marketing_Data",
+    "from_column": "Date",
+    "to_table": "Calendar",
+    "to_column": "Date",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Marketing_Data",
+    "from_column": "PlatformShopKey",
+    "to_table": "PlatformShop",
+    "to_column": "PlatformShopKey",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Marketing_Data",
+    "from_column": "Marketing_Type",
+    "to_table": "Marketing Type",
+    "to_column": "Marketing Type",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Product_Performance_Data",
+    "from_column": "Date",
+    "to_table": "Calendar",
+    "to_column": "Date",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Product_Performance_Data",
+    "from_column": "PlatformShopKey",
+    "to_table": "PlatformShop",
+    "to_column": "PlatformShopKey",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Profit_Cost_Data",
+    "from_column": "Month Start",
+    "to_table": "Calendar",
+    "to_column": "Date",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Profit_Cost_Data",
+    "from_column": "PlatformShopKey",
+    "to_table": "PlatformShop",
+    "to_column": "PlatformShopKey",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Sales_Data",
+    "from_column": "Ngày",
+    "to_table": "Calendar",
+    "to_column": "Date",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Sales_Data",
+    "from_column": "PlatformShopKey",
+    "to_table": "PlatformShop",
+    "to_column": "PlatformShopKey",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Promotion_Data",
+    "from_column": "Date",
+    "to_table": "Calendar",
+    "to_column": "Date",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Promotion_Data",
+    "from_column": "PlatformShopKey",
+    "to_table": "PlatformShop",
+    "to_column": "PlatformShopKey",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Promotion_Data",
+    "from_column": "Thời gian khuyến mãi",
+    "to_table": "Tiktok_Promotion",
+    "to_column": "Thời gian khuyến mãi",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "PettyCare_Promotion_Data",
+    "from_column": "Marketing Type",
+    "to_table": "Marketing Type",
+    "to_column": "Marketing Type",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "Product_Name",
+    "from_column": "Mã_sản_phẩm",
+    "to_table": "PettyCare_Product_Performance_Data",
+    "to_column": "Mã_sản_phẩm",
+    "active": true,
+    "cross_filtering": "BothDirections"
+  },
+  {
+    "from_table": "video_displayed_tiktok_2025-01_2026-08",
+    "from_column": "Thời gian đăng",
+    "to_table": "Calendar",
+    "to_column": "Date",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  },
+  {
+    "from_table": "video_displayed_tiktok_2025-01_2026-08",
+    "from_column": "Platform Shop Key",
+    "to_table": "PlatformShop",
+    "to_column": "PlatformShopKey",
+    "active": true,
+    "cross_filtering": "OneDirection"
+  }
+]

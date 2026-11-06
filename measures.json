@@ -1,0 +1,920 @@
+[
+  {
+    "name": "Platform costs",
+    "table": "PettyCare_Cost_Data",
+    "expression": "sum(PettyCare_Cost_Data[Tổng_tiền_sản_phẩm]) - sum(PettyCare_Cost_Data[Tổng_thanh_toán_đã_chuyển])",
+    "description": ""
+  },
+  {
+    "name": "Amount Received",
+    "table": "PettyCare_Cost_Data",
+    "expression": "sum(PettyCare_Cost_Data[Tổng_thanh_toán_đã_chuyển])",
+    "description": ""
+  },
+  {
+    "name": "Total Cost",
+    "table": "PettyCare_Cost_Data",
+    "expression": "CALCULATE(SUM('PettyCare_Cost_Data'[Tổng_thanh_toán_đã_chuyển]), 'PettyCare_Cost_Data'[Platform] = \"Shopee\") - CALCULATE(SUM('PettyCare_Cost_Data'[Tổng_tiền_sản_phẩm]), 'PettyCare_Cost_Data'[Platform] = \"Shopee\") + SUM(PettyCare_Cost_Data[Tổng_phí])",
+    "description": ""
+  },
+  {
+    "name": "Shopee Shipping Cost",
+    "table": "PettyCare_Cost_Data",
+    "expression": "CALCULATE(SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_không_tính_trợ_giá]), PettyCare_Cost_Data[Platform] = \"Shopee\") + CALCULATE(SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_Người_mua_trả]), PettyCare_Cost_Data[Platform] = \"Shopee\") + CALCULATE(SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_thực_tế]), PettyCare_Cost_Data[Platform] = \"Shopee\") + CALCULATE(SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_được_trợ_giá_từ_nền_tảng]), PettyCare_Cost_Data[Platform] = \"Shopee\") + CALCULATE(SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_trả_hàng_thực_tế]), PettyCare_Cost_Data[Platform] = \"Shopee\")",
+    "description": ""
+  },
+  {
+    "name": "TikTok Shipping Cost",
+    "table": "PettyCare_Cost_Data",
+    "expression": "CALCULATE(SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_của_người_bán]), PettyCare_Cost_Data[Platform] = \"TikTok Shop\") + CALCULATE(SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_Người_mua_trả]), PettyCare_Cost_Data[Platform] = \"TikTok Shop\") + CALCULATE(SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_thực_tế]), PettyCare_Cost_Data[Platform] = \"TikTok Shop\") + CALCULATE(SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_trả_hàng_thực_tế]), PettyCare_Cost_Data[Platform] = \"TikTok Shop\") + CALCULATE(SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_của_khách_hàng_được_hoàn_lại]), PettyCare_Cost_Data[Platform] = \"TikTok Shop\") + SUM(PettyCare_Cost_Data[Trợ_cấp_giao_hàng_không_thành_công]) + CALCULATE(SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_được_trợ_giá_từ_nền_tảng]), PettyCare_Cost_Data[Platform] = \"TikTok Shop\") + SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_được_hoàn_bởi_PiShip])",
+    "description": ""
+  },
+  {
+    "name": "Shipping Cost",
+    "table": "PettyCare_Cost_Data",
+    "expression": "[Shopee Shipping Cost] + [TikTok Shipping Cost]",
+    "description": ""
+  },
+  {
+    "name": "Affiliate Commission Cost",
+    "table": "PettyCare_Cost_Data",
+    "expression": "SUM('PettyCare_Cost_Data'[Phí_hoa_hồng_Tiếp_thị_liên_kết])",
+    "description": ""
+  },
+  {
+    "name": "Platform Cost",
+    "table": "PettyCare_Cost_Data",
+    "expression": "[Shopee Platform Cost] + [TikTok Platform Cost]",
+    "description": ""
+  },
+  {
+    "name": "Shopee Platform Cost",
+    "table": "PettyCare_Cost_Data",
+    "expression": "CALCULATE(SUM(PettyCare_Cost_Data[Phí_hoa_hồng_của_sàn]), 'PettyCare_Cost_Data'[Platform] = \"Shopee\") + SUM('PettyCare_Cost_Data'[Phí_xử_lý_giao_dịch]) + SUM('PettyCare_Cost_Data'[Phí_Dịch_Vụ]) + SUM(PettyCare_Cost_Data[Phí_dịch_vụ_Flash_Sale])",
+    "description": ""
+  },
+  {
+    "name": "TikTok Platform Cost",
+    "table": "PettyCare_Cost_Data",
+    "expression": "CALCULATE(SUM(PettyCare_Cost_Data[Phí_giao_dịch]), 'PettyCare_Cost_Data'[Platform] = \"TikTok Shop\") + CALCULATE(SUM(PettyCare_Cost_Data[Phí_hoa_hồng_của_sàn]), 'PettyCare_Cost_Data'[Platform] = \"TikTok Shop\") + SUM(PettyCare_Cost_Data[Phí_dịch_vụ_Voucher_Xtra]) + SUM(PettyCare_Cost_Data[Phí_xử_lý_đơn_hàng])",
+    "description": ""
+  },
+  {
+    "name": "Actual Shipping Cost",
+    "table": "PettyCare_Cost_Data",
+    "expression": "-SUM('PettyCare_Cost_Data'[Phí_vận_chuyển_thực_tế])",
+    "description": ""
+  },
+  {
+    "name": "AR Previous Year",
+    "table": "PettyCare_Cost_Data",
+    "expression": "\nCALCULATE(\n    SUM(PettyCare_Cost_Data[Tổng_thanh_toán_đã_chuyển]),\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "AR YoY%",
+    "table": "PettyCare_Cost_Data",
+    "expression": "DIVIDE(\n    [Amount Received] - [AR Previous Year],\n    [AR Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Cost Previous Year",
+    "table": "PettyCare_Cost_Data",
+    "expression": "\nCALCULATE(\n    [Total Cost],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Cost YoY%",
+    "table": "PettyCare_Cost_Data",
+    "expression": "DIVIDE(\n    [Total Cost] - [Cost Previous Year],\n    [Cost Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Cost Color",
+    "table": "PettyCare_Cost_Data",
+    "expression": "IF([Sales YoY %]>0, \"Red\", \"Green\")",
+    "description": ""
+  },
+  {
+    "name": "Phí hoa hồng của sàn",
+    "table": "PettyCare_Cost_Data",
+    "expression": "sum('PettyCare_Cost_Data'[Phí_hoa_hồng_của_sàn])",
+    "description": ""
+  },
+  {
+    "name": "Phí dịch vụ",
+    "table": "PettyCare_Cost_Data",
+    "expression": "sum('PettyCare_Cost_Data'[Phí_Dịch_Vụ])",
+    "description": ""
+  },
+  {
+    "name": "Phí dịch vụ Flashsale",
+    "table": "PettyCare_Cost_Data",
+    "expression": "sum('PettyCare_Cost_Data'[Phí_dịch_vụ_Flash_Sale])",
+    "description": ""
+  },
+  {
+    "name": "Phí xử lý giao dịch",
+    "table": "PettyCare_Cost_Data",
+    "expression": "sum('PettyCare_Cost_Data'[Phí_xử_lý_giao_dịch])",
+    "description": ""
+  },
+  {
+    "name": "Phí giao dịch",
+    "table": "PettyCare_Cost_Data",
+    "expression": "sum('PettyCare_Cost_Data'[Phí_giao_dịch])",
+    "description": ""
+  },
+  {
+    "name": "Phí dịch vụ Voucher Xtra",
+    "table": "PettyCare_Cost_Data",
+    "expression": "sum('PettyCare_Cost_Data'[Phí_dịch_vụ_Voucher_Xtra])",
+    "description": ""
+  },
+  {
+    "name": "Phí xử lý đơn hàng",
+    "table": "PettyCare_Cost_Data",
+    "expression": "sum('PettyCare_Cost_Data'[Phí_xử_lý_đơn_hàng])",
+    "description": ""
+  },
+  {
+    "name": "Total Cost Previous Year",
+    "table": "PettyCare_Cost_Data",
+    "expression": "\nCALCULATE(\n    [Total Cost],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Total Cost YoY %",
+    "table": "PettyCare_Cost_Data",
+    "expression": "\nDIVIDE(\n    [Total Cost] - [Total Cost Previous Year],\n    [Total Cost Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Total Cost Color",
+    "table": "PettyCare_Cost_Data",
+    "expression": "IF([Total Cost YoY %]<0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Total Cost Icon",
+    "table": "PettyCare_Cost_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Total Cost YoY %] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Shipping Cost Previous Year",
+    "table": "PettyCare_Cost_Data",
+    "expression": "\nCALCULATE(\n    [Shipping Cost],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Shipping Cost YoY %",
+    "table": "PettyCare_Cost_Data",
+    "expression": "\nDIVIDE(\n    [Shipping Cost] - [Shipping Cost Previous Year],\n    [Shipping Cost Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Shipping Cost Icon",
+    "table": "PettyCare_Cost_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Shipping Cost YoY %] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Shipping Cost Color",
+    "table": "PettyCare_Cost_Data",
+    "expression": "IF([Shipping Cost YoY %]<0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Platform Cost Previous Year",
+    "table": "PettyCare_Cost_Data",
+    "expression": "\nCALCULATE(\n    [Platform Cost],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Platform Cost YoY %",
+    "table": "PettyCare_Cost_Data",
+    "expression": "\nDIVIDE(\n    [Platform Cost] - [Platform Cost Previous Year],\n    [Platform Cost Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Platform Cost Color",
+    "table": "PettyCare_Cost_Data",
+    "expression": "IF([Platform Cost YoY %]<0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Platform Cost Icon",
+    "table": "PettyCare_Cost_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Platform Cost YoY %] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Affiliate Cost Previous Year",
+    "table": "PettyCare_Cost_Data",
+    "expression": "\nCALCULATE(\n    [Affiliate Commission Cost],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Affiliate Cost YoY %",
+    "table": "PettyCare_Cost_Data",
+    "expression": "\nDIVIDE(\n    [Affiliate Commission Cost] - [Affiliate Cost Previous Year],\n    [Affiliate Cost Previous Year] \n)\t",
+    "description": ""
+  },
+  {
+    "name": "Affiliate Cost Icon",
+    "table": "PettyCare_Cost_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Affiliate Cost YoY %] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Affiliate Cost Color",
+    "table": "PettyCare_Cost_Data",
+    "expression": "IF([Affiliate Cost YoY %]<0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Platform-Subsidized Shipping Fee",
+    "table": "PettyCare_Cost_Data",
+    "expression": "SUM(PettyCare_Cost_Data[Phí_vận_chuyển_được_trợ_giá_từ_nền_tảng])",
+    "description": ""
+  },
+  {
+    "name": "Marketing Cost",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "sum(PettyCare_Marketing_Data[Chi_phí]) + SUM('PettyCare_Promotion_Data'[Chi phí])",
+    "description": ""
+  },
+  {
+    "name": "Shopee Marketing Sales",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "CALCULATE(sum('PettyCare_Marketing_Data'[Doanh_số]),'PettyCare_Marketing_Data'[Platform] = \"Shopee\") + CALCULATE(sum('PettyCare_Promotion_Data'[GMV]),'PettyCare_Promotion_Data'[Platform] = \"Shopee\", 'PettyCare_Promotion_Data'[Loại_khuyến_mãi] = \"Tất cả\")",
+    "description": ""
+  },
+  {
+    "name": "MER",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "[Total Sales] / [Marketing Cost]",
+    "description": ""
+  },
+  {
+    "name": "TikTok Marketing Sales",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "CALCULATE(sum('PettyCare_Marketing_Data'[Doanh_số]),'PettyCare_Marketing_Data'[Platform] = \"TikTok Shop\") + CALCULATE(sum('PettyCare_Promotion_Data'[GMV]),'PettyCare_Promotion_Data'[Platform] = \"TikTok Shop\")",
+    "description": ""
+  },
+  {
+    "name": "Sales Campaign Orders",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "SUM(PettyCare_Marketing_Data[Đơn_hàng]) + SUM(PettyCare_Promotion_Data[Đơn hàng])",
+    "description": ""
+  },
+  {
+    "name": "Product Clicks",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "CALCULATE( SUM('PettyCare_Marketing_Data'[Lượt_nhấp_vào_sản_phẩm]), 'PettyCare_Marketing_Data'[Marketing_Type] = \"Shopee Display Ads\") + SUM('video_displayed_tiktok_2025-01_2026-08'[Số lượt nhấp vào quảng cáo sản phẩm])",
+    "description": ""
+  },
+  {
+    "name": "Marketing Sales",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "SUM('PettyCare_Marketing_Data'[Doanh_số]) + SUM('PettyCare_Promotion_Data'[GMV])",
+    "description": ""
+  },
+  {
+    "name": "Display Ads Cost",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "CALCULATE(SUM(PettyCare_Marketing_Data[Chi_phí]), 'PettyCare_Marketing_Data'[Marketing_Type] = \"Shopee Display Ads\") + CALCULATE(SUM(PettyCare_Promotion_Data[Chi phí]), 'PettyCare_Promotion_Data'[Marketing Type] = \"TikTok Display Ads\")",
+    "description": ""
+  },
+  {
+    "name": "Display Ads Sales",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "CALCULATE(SUM(PettyCare_Marketing_Data[Doanh_số]), 'PettyCare_Marketing_Data'[Marketing_Type] = \"Shopee Display Ads\") + CALCULATE(SUM(PettyCare_Promotion_Data[GMV]), 'PettyCare_Promotion_Data'[Marketing Type] = \"TikTok Display Ads\")",
+    "description": ""
+  },
+  {
+    "name": "Content Sales",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "CALCULATE(sum('PettyCare_Marketing_Data'[Doanh_số]), 'PettyCare_Marketing_Data'[Marketing_Type] = \"KOC\") + CALCULATE(SUM('PettyCare_Marketing_Data'[Doanh_số]), 'PettyCare_Marketing_Data'[Marketing_Type] = \"Video Ads\")",
+    "description": ""
+  },
+  {
+    "name": "Content Units Sold",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "CALCULATE(SUM(PettyCare_Marketing_Data[Số_món_bán_ra]), PettyCare_Marketing_Data[Marketing_Type] = \"KOC\") + CALCULATE(SUM(PettyCare_Marketing_Data[Sản_phẩm_bán_ra]), PettyCare_Marketing_Data[Marketing_Type] = \"Video Ads\")",
+    "description": ""
+  },
+  {
+    "name": "Content Buyers",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "CALCULATE(SUM(PettyCare_Marketing_Data[Người_mua]), PettyCare_Marketing_Data[Marketing_Type] = \"KOC\") + CALCULATE(SUM(PettyCare_Marketing_Data[Người_mua]), PettyCare_Marketing_Data[Marketing_Type] = \"Video Ads\")",
+    "description": ""
+  },
+  {
+    "name": "Deals Sales",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "CALCULATE(SUM('PettyCare_Marketing_Data'[Doanh_số]),'PettyCare_Marketing_Data'[Marketing_Type] = \"Voucher\") + CALCULATE(SUM('PettyCare_Marketing_Data'[Doanh_số]),'PettyCare_Marketing_Data'[Marketing_Type] = \"Flashsale\") +  CALCULATE(SUM('PettyCare_Marketing_Data'[Doanh_số]),'PettyCare_Marketing_Data'[Marketing_Type] = \"Campaign\") + CALCULATE(SUM('PettyCare_Promotion_Data'[GMV]),'PettyCare_Promotion_Data'[Marketing Type] = \"Flashale\")",
+    "description": ""
+  },
+  {
+    "name": "Deals Orders",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "CALCULATE(SUM('PettyCare_Marketing_Data'[Đơn_hàng]),'PettyCare_Marketing_Data'[Marketing_Type] = \"Voucher\") + CALCULATE(SUM('PettyCare_Marketing_Data'[Đơn_hàng]),'PettyCare_Marketing_Data'[Marketing_Type] = \"Flashsale\") +  CALCULATE(SUM('PettyCare_Marketing_Data'[Đơn_hàng]),'PettyCare_Marketing_Data'[Marketing_Type] = \"Campaign\") + CALCULATE(SUM('PettyCare_Promotion_Data'[Đơn hàng]),'PettyCare_Promotion_Data'[Marketing Type] = \"Flashale\")",
+    "description": ""
+  },
+  {
+    "name": "Content Sales Previous Year",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "\nCALCULATE(\n    [Content Sales],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Content Sales YoY%",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "DIVIDE(\n    [Content Sales] - [Content Sales Previous Year],\n    [Content Sales Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Content Units Previous Year",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "\nCALCULATE(\n    [Content Units Sold],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Content Units YoY%",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "DIVIDE(\n    [Content Units Sold] - [Content Units Previous Year],\n    [Content Units Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Content Buyers Previous Year",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "\nCALCULATE(\n    [Content Buyers],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Content Buyers YoY%",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "DIVIDE(\n    [Content Buyers] - [Content Buyers Previous Year],\n    [Content Buyers Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Marketing Cost Previous Year",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "\nCALCULATE(\n    [Marketing Cost],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Marketing Cost YoY%",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "DIVIDE(\n    [Marketing Cost] - [Marketing Cost Previous Year],\n    [Marketing Cost Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Marketing Cost Icon",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Marketing Cost YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Marketing Cost Color",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "IF([Marketing Cost YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "MER Previous Year",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "\nCALCULATE(\n    [MER],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "MER YoY%",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "DIVIDE(\n    [MER] - [MER Previous Year],\n    [MER Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "MER Icon",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([MER YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "MER Color",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "IF([MER YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Display Ads Sales Previous Year",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "\nCALCULATE(\n    [Display Ads Sales],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Display Ads Sales YoY%",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "DIVIDE(\n    [Display Ads Sales] - [Display Ads Sales Previous Year],\n    [Display Ads Sales Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Display Ads Sales Icon",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Display Ads Sales YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Display ads sales Color",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "IF([Display Ads Sales YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Display Ads Cost Previous Year",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "\nCALCULATE(\n    [Display Ads Cost],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Display Ads Cost YoY%",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "DIVIDE(\n    [Display Ads Cost] - [Display Ads Cost Previous Year],\n    [Display Ads Cost Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Display Ads Cost Icon",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Display Ads Cost YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Display ads cost Color",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "IF([Display Ads Cost YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Product Clicks Previous Year",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "\nCALCULATE(\n    [Product Clicks],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Product Clicks YoY%",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "DIVIDE(\n    [Product Clicks] - [Product Clicks Previous Year],\n    [Product Clicks Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Product Clicks Icon",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Product Clicks YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Product Clicks Color",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "IF([Product Clicks YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Deals Sales Previous Year",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "\nCALCULATE(\n    [Deals Sales],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Deals Sales YoY%",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "DIVIDE(\n    [Deals Sales] - [Deals Sales Previous Year],\n    [Deals Sales Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Deals Sales Icon",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Deals Sales YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Deals Sales Color",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "IF([Deals Sales YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Deals Orders Previous Year",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "\nCALCULATE(\n    [Deals Orders],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Deals Orders YoY%",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "DIVIDE(\n    [Deals Orders] - [Deals Orders Previous Year],\n    [Deals Orders Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Deals Orders Icon",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Deals Orders YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Deals Orders Color",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "IF([Deals Orders YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Content sales Icon",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Content Sales YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Content sales Color",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "IF([Content Sales YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Content Units Icon",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Content Units YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Content Units Color",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "IF([Content Units YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Content Buyers Color",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "IF([Content Buyers YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Content Buyers Icon",
+    "table": "PettyCare_Marketing_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Content Buyers YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Units Sold",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "sum(PettyCare_Product_Performance_Data[Sản_phẩm_bán_ra]) + sum(PettyCare_Product_Performance_Data[Sản_phẩm_Đơn_đã_xác_nhận])",
+    "description": ""
+  },
+  {
+    "name": "Total Product Sales",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "SUM('PettyCare_Product_Performance_Data'[GMV]) ",
+    "description": ""
+  },
+  {
+    "name": "Avg. Sales per Product",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "[Total Sales]/[Total Products]",
+    "description": ""
+  },
+  {
+    "name": "Avg. Units per Product",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "[Units Sold] / [Total Products]",
+    "description": ""
+  },
+  {
+    "name": "Total Add to Cart",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "SUM('PettyCare_Product_Performance_Data'[Lượt_thêm_vào_giỏ])",
+    "description": ""
+  },
+  {
+    "name": "Products Previous Year",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "\nCALCULATE(\n    [Total Products],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Products YoY %",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "\nDIVIDE(\n    [Total Products] - [Products Previous Year],\n    [Products Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Units Previous Year",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "\nCALCULATE(\n    [Units Sold],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Units YoY %",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "\nDIVIDE(\n    [Units Sold] - [Units Previous Year],\n    [Units Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Units Color",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "IF([Units YoY %]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Avg Units Previous Year",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "\nCALCULATE(\n    [Avg. Units per Product],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Avg Units YoY %",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "\nDIVIDE(\n    [Avg. Units per Product] - [Avg Units Previous Year],\n    [Avg Units Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Avg Sales Previous Year",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "\nCALCULATE(\n    [Avg. Sales per Product],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Avg Sales YoY %",
+    "table": "PettyCare_Product_Performance_Data",
+    "expression": "\nDIVIDE(\n    [Avg. Sales per Product] - [Avg Sales Previous Year],\n    [Avg Sales Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Total Revenue",
+    "table": "PettyCare_Profit_Cost_Data",
+    "expression": "SUMX(values('PettyCare_Profit_Cost_Data'[Mã_đơn_hàng]), calculate(max('PettyCare_Profit_Cost_Data'[Tổng_doanh_thu])))",
+    "description": ""
+  },
+  {
+    "name": "AOV",
+    "table": "PettyCare_Profit_Cost_Data",
+    "expression": "[Total Sales] / [Total Orders]",
+    "description": ""
+  },
+  {
+    "name": "AOV Previous Year",
+    "table": "PettyCare_Profit_Cost_Data",
+    "expression": "\nCALCULATE(\n    DIVIDE([Total Sales],[Total Orders]),\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "AOV YoY%",
+    "table": "PettyCare_Profit_Cost_Data",
+    "expression": "DIVIDE(\n    [AOV] - [AOV Previous Year],\n    [AOV Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Total Sales",
+    "table": "PettyCare_Sales_Data",
+    "expression": "sum(PettyCare_Sales_Data[Tổng_doanh_số_VND])",
+    "description": ""
+  },
+  {
+    "name": "Total Orders",
+    "table": "PettyCare_Sales_Data",
+    "expression": "sum(PettyCare_Sales_Data[Tổng_số_đơn_hàng])",
+    "description": ""
+  },
+  {
+    "name": "Returned Order Sales",
+    "table": "PettyCare_Sales_Data",
+    "expression": "sum(PettyCare_Sales_Data[Doanh_số_các_đơn_Trả_hàng_Hoàn_tiền])",
+    "description": ""
+  },
+  {
+    "name": "Canceld Orders",
+    "table": "PettyCare_Sales_Data",
+    "expression": "SUM(PettyCare_Sales_Data[Đơn_đã_hủy])",
+    "description": ""
+  },
+  {
+    "name": "Sales Previous Year",
+    "table": "PettyCare_Sales_Data",
+    "expression": "\nCALCULATE(\n    SUM(PettyCare_Sales_Data[Tổng_doanh_số_VND]),\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Sales YoY %",
+    "table": "PettyCare_Sales_Data",
+    "expression": "\nDIVIDE(\n    [Total Sales] - [Sales Previous Year],\n    [Sales Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Sales Icon",
+    "table": "PettyCare_Sales_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Sales YoY %] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Sales Icon Color",
+    "table": "PettyCare_Sales_Data",
+    "expression": "IF([Sales YoY %]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Sales Color",
+    "table": "PettyCare_Sales_Data",
+    "expression": "IF([Sales YoY %]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Orders Previous Year",
+    "table": "PettyCare_Sales_Data",
+    "expression": "\nCALCULATE(\n    SUM(PettyCare_Sales_Data[Tổng_số_đơn_hàng]),\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Orders YoY%",
+    "table": "PettyCare_Sales_Data",
+    "expression": "DIVIDE(\n    [Total Orders] - [Orders Previous Year],\n    [Orders Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Orders Icon",
+    "table": "PettyCare_Sales_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Orders YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Orders Color",
+    "table": "PettyCare_Sales_Data",
+    "expression": "IF([Orders YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "AOV Icon",
+    "table": "PettyCare_Sales_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([AOV YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "AOV Color",
+    "table": "PettyCare_Sales_Data",
+    "expression": "IF([AOV YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "ReturnOrderSales",
+    "table": "PettyCare_Sales_Data",
+    "expression": "CALCULATE([Returned Order Sales], NOT(\n    YEAR('Calendar'[Date]) = 2026\n    && MONTH('Calendar'[Date]) = 9))\t",
+    "description": ""
+  },
+  {
+    "name": "Promotion Sales",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "CALCULATE(SUM('PettyCare_Promotion_Data'[GMV]), 'PettyCare_Promotion_Data'[Marketing Type] = \"Promotion\")",
+    "description": ""
+  },
+  {
+    "name": "Promotion Orders",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "CALCULATE(SUM('PettyCare_Promotion_Data'[Đơn hàng]), 'PettyCare_Promotion_Data'[Marketing Type] = \"Promotion\")",
+    "description": ""
+  },
+  {
+    "name": "Avg. GMV",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "CALCULATE(SUM('PettyCare_Promotion_Data'[GMV_trung_bình_khách]), 'PettyCare_Promotion_Data'[Marketing Type] = \"Promotion\")",
+    "description": ""
+  },
+  {
+    "name": "Promotion Sales Previous Year",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "\nCALCULATE(\n    [Promotion Sales],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Promotion Sales YoY%",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "DIVIDE(\n    [Promotion Sales] - [Promotion Sales Previous Year],\n    [Promotion Sales Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Promotion Sales Color",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "IF([Promotion Sales YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Promotion Sales Icon",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Promotion Sales YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Promotion Orders Previous Year",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "\nCALCULATE(\n    [Promotion Orders],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Promotion Orders YoY%",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "DIVIDE(\n    [Promotion Orders] - [Promotion Orders Previous Year],\n    [Promotion Orders Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Promotion Orders Icon",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Promotion Orders YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Promotion Orders Color",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "IF([Promotion Orders YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Avg. GMV Previous Year",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "\nCALCULATE(\n    [Avg. GMV],\n    DATESYTD(SAMEPERIODLASTYEAR('Calendar'[Date])\n))\t",
+    "description": ""
+  },
+  {
+    "name": "Avg. GMV YoY%",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "DIVIDE(\n    [Avg. GMV] - [Avg. GMV Previous Year],\n    [Avg. GMV Previous Year]\n)\t",
+    "description": ""
+  },
+  {
+    "name": "Avg. GMV Color",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "IF([Avg. GMV YoY%]>0, \"Green\", \"Red\")",
+    "description": ""
+  },
+  {
+    "name": "Avg. GMV Icon",
+    "table": "PettyCare_Promotion_Data",
+    "expression": "var positive_icon = UNICHAR(9650) \nVAR negative_icon = UNICHAR(9660)\nvar result = IF([Avg. GMV YoY%] > 0, positive_icon, negative_icon)\nreturn result \t",
+    "description": ""
+  },
+  {
+    "name": "Total Products",
+    "table": "Product_Name",
+    "expression": "DISTINCTCOUNT('Product_Name'[Tên_sản_phẩm])",
+    "description": ""
+  },
+  {
+    "name": "Dynamic Chart Title",
+    "table": "Tiktok_Promotion",
+    "expression": "\nVAR SelectedOrder =\n    SELECTEDVALUE('Promotion'[Promotion Order])\nRETURN\n    SWITCH(\n        SelectedOrder,\n        0, \"Top 8 Promotion Campaign by Promotion Sales on TikTok\",\n        1, \"Top 8 Promotion Campaign by Promotion Orders on TikTok\",\n        2, \"Top 8 Promotion Campaign by Avg. GMV on TikTok\",\n        \"Top 8 Promotion Campaign on TikTok\"\n    )\t",
+    "description": ""
+  },
+  {
+    "name": "Dynamic Chart Title 8",
+    "table": "paid ads",
+    "expression": "\nVAR SelectedOrder =\n    SELECTEDVALUE('paid ads'[paid ads Order])\nRETURN\n    SWITCH(\n        SelectedOrder,\n        0, \"Display Ads Cost by Platform Shop\",\n        1, \"Product Clicks by Platform Shop\",\n        2, \"Display Ads Sales by Platform Shop\",\n        \"Display KPIs by Platform Shop\"\n    )\t",
+    "description": ""
+  },
+  {
+    "name": "Dynamic Chart Title 4",
+    "table": "Content Ads",
+    "expression": "\nVAR SelectedOrder =\n    SELECTEDVALUE('Content Ads'[Content Ads Order])\nRETURN\n    SWITCH(\n        SelectedOrder,\n        0, \"Content Buyers by Month and Platform Shop\",\n        1, \"Content Sales by Month and Platform Shop\",\n        2, \"Content Units Sold by Month and Platform Shop\",\n        \"Content KPIs by Month and Platform Shop\"\n    )\t",
+    "description": ""
+  },
+  {
+    "name": "Dynamic Chart Title 5",
+    "table": "Deals",
+    "expression": "\nVAR SelectedOrder =\n    SELECTEDVALUE('Deals'[Deals Order])\nRETURN\n    SWITCH(\n        SelectedOrder,\n        0, \"Deals Orders of Main Shop by Month and Platform\",\n        1, \"Deals Sales of Main Shop by Month and Platform\",\n        \"Deals KPIs by Month and Platform\"\n    )\t",
+    "description": ""
+  },
+  {
+    "name": "Dynamic Chart Title 6",
+    "table": "Deals",
+    "expression": "\nVAR SelectedOrder =\n    SELECTEDVALUE('Deals'[Deals Order])\nRETURN\n    SWITCH(\n        SelectedOrder,\n        0, \"Deals Orders by Month and Sub-Shops\",\n        1, \"Deals Sales by Month and Sub-Shops\",\n        \"Deals KPIs by Month and Sup-Shops\"\n    )\t",
+    "description": ""
+  },
+  {
+    "name": "Dynamic Chart Title 7",
+    "table": "Deals",
+    "expression": "\nVAR SelectedOrder =\n    SELECTEDVALUE('paid ads'[paid ads Order])\nRETURN\n    SWITCH(\n        SelectedOrder,\n        0, \"Display Ads Cost by Month and Platform Shop\",\n        1, \"Product Clicks by Month and Platform Shop\",\n        2, \"Display Ads Sales by Month and Platform Shop\",\n        \"Display KPIs by Month and Platform Shop\"\n    )\t",
+    "description": ""
+  },
+  {
+    "name": "Dynamic Chart Title 1",
+    "table": "Promotion",
+    "expression": "\nVAR SelectedOrder =\n    SELECTEDVALUE('Promotion'[Promotion Order])\nRETURN\n    SWITCH(\n        SelectedOrder,\n        0, \"Promotion Campaign by Promotion Sales on Shopee\",\n        1, \"Promotion Campaign by Promotion Orders on Shopee\",\n        2, \"Promotion Campaign by Avg. GMV on Shopee\",\n        \"Promotion Campaign on Shopee\"\n    )\t",
+    "description": ""
+  },
+  {
+    "name": "Dynamic Chart Title 2",
+    "table": "Promotion",
+    "expression": "\nVAR SelectedOrder =\n    SELECTEDVALUE('Promotion'[Promotion Order])\nRETURN\n    SWITCH(\n        SelectedOrder,\n        0, \"Promotion Sales by Month and Platform Shop\",\n        1, \"Promotion Orders by Month and Platform Shop\",\n        2, \"Avg. GMV by Month and Platform Shop\",\n        \"Promotion KPI by Month and Platform Shop\"\n    )\t",
+    "description": ""
+  },
+  {
+    "name": "Dynamic Chart Title 3",
+    "table": "Promotion",
+    "expression": "\nVAR SelectedOrder =\n    SELECTEDVALUE('Promotion'[Promotion Order])\nRETURN\n    SWITCH(\n        SelectedOrder,\n        0, \"Promotion Sales by Platform Shop\",\n        1, \"Promotion Orders by Platform Shop\",\n        2, \"Avg. GMV by Platform Shop\",\n        \"Promotion KPI by Platform Shop\"\n    )\t",
+    "description": ""
+  }
+]

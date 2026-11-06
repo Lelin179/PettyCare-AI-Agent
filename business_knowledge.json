@@ -1,0 +1,188 @@
+{
+  "business": {
+    "name": "PettyCare",
+    "industry": "Pet supplies",
+    "analysis_scope": [
+      "Overall Business Performance",
+      "Product Performance",
+      "Marketing Performance",
+      "Platform Costs"
+    ],
+    "excluded_scope": [
+      "Profit analysis without COGS"
+    ]
+  },
+  "shops": {
+    "Shopee": [
+      "PetVui",
+      "Furrytail Pet",
+      "PettyCare"
+    ],
+    "TikTok Shop": [
+      "PettyCare"
+    ],
+    "rules": [
+      "Shop names are not globally unique.",
+      "Use PlatformShopKey or Platform and Shop together to identify shops."
+    ],
+    "roles": {
+      "main": {
+        "shop": "PettyCare",
+        "platforms": [
+          "Shopee",
+          "TikTok Shop"
+        ],
+        "purpose": "Core sales operations and business performance",
+        "compare_with": "PettyCare across Shopee and TikTok Shop"
+      },
+      "support": {
+        "shops": [
+          "PetVui",
+          "Furrytail Pet"
+        ],
+        "platform": "Shopee",
+        "purpose": [
+          "Increase visibility",
+          "Test products",
+          "Test marketing campaigns"
+        ],
+        "compare_with": "Each other, not with main shop on raw revenue",
+        "limitations": [
+          "Visibility and experimental success cannot be proven without suitable direct metrics"
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "Total Revenue": {
+      "meaning": "Doanh thu theo measure Total Revenue từ PettyCare_Profit_Cost_Data.",
+      "rules": [
+        "Không đồng nhất với Total Sales hoặc Amount Received.",
+        "Không thay bằng Tổng_tiền_sản_phẩm của PettyCare_Cost_Data."
+      ]
+    },
+    "Total Sales": {
+      "meaning": "Doanh số trước khi loại trừ đơn hủy hoặc hoàn.",
+      "rules": [
+        "Không đồng nhất doanh thu thực nhận.",
+        "Không cộng Marketing Sales vào Total Sales."
+      ]
+    },
+    "Total Orders": {
+      "meaning": "Số đơn theo measure Power BI, có thể bao gồm đơn hủy.",
+      "rules": [
+        "Không đồng nhất Units Sold."
+      ]
+    },
+    "Units Sold": {
+      "meaning": "Tổng đơn vị sản phẩm bán ra theo measure.",
+      "rules": [
+        "Không đồng nhất số đơn hàng."
+      ]
+    },
+    "Platform Cost": {
+      "meaning": "Các khoản phí sàn thu, không bao gồm phí vận chuyển; có thể âm.",
+      "rules": [
+        "So sánh chi phí âm theo độ lớn tuyệt đối.",
+        "Không nằm trong công thức MER.",
+        "Phân biệt Platform costs."
+      ]
+    },
+    "Platform costs": {
+      "meaning": "Tổng tiền sản phẩm trừ tiền thanh toán đã chuyển; phạm vi rộng hơn Platform Cost.",
+      "rules": [
+        "Có thể bao gồm khoản liên quan vận chuyển.",
+        "Không cộng với Platform Cost khi chưa kiểm tra chồng lặp."
+      ]
+    },
+    "Amount Received": {
+      "meaning": "Tổng thanh toán đã chuyển cho người bán.",
+      "rules": [
+        "Không phải lợi nhuận.",
+        "Nếu cao hơn Total Revenue phải kiểm tra định nghĩa và kỳ ghi nhận."
+      ]
+    },
+    "MER": {
+      "meaning": "[Total Sales] / [Marketing Cost], đơn vị lần.",
+      "rules": [
+        "Không phải ROI, ROAS, lợi nhuận hoặc doanh số do quảng cáo trực tiếp tạo ra.",
+        "MER cao hơn không chứng minh chiến dịch hiệu quả hơn.",
+        "Phải xét đồng thời Total Sales và Marketing Cost.",
+        "Platform Cost, Shipping Cost không trực tiếp thuộc công thức MER."
+      ]
+    },
+    "AOV": {
+      "meaning": "[Total Sales] / [Total Orders].",
+      "rules": [
+        "Không phải Total Revenue / Total Orders.",
+        "AOV cao hơn không chứng minh sức mua hay chiến lược giá tốt hơn."
+      ]
+    },
+    "Marketing Sales": {
+      "meaning": "Doanh số từ PettyCare_Marketing_Data và GMV từ PettyCare_Promotion_Data.",
+      "rules": [
+        "Không mặc nhiên là doanh thu thực nhận hoặc doanh số tăng thêm.",
+        "Không cộng vào Total Sales.",
+        "Marketing Sales > Total Sales không chứng minh trùng lặp."
+      ]
+    },
+    "Marketing Cost": {
+      "meaning": "Chi phí marketing theo measure Power BI.",
+      "rules": [
+        "Chi phí cao hơn về tuyệt đối không chứng minh hiệu quả thấp hơn."
+      ]
+    },
+    "Shipping Cost": {
+      "meaning": "Phí vận chuyển thực tế ghi âm.",
+      "rules": [
+        "Dấu âm không phải trợ giá hoặc hoàn tiền.",
+        "Không trực tiếp nằm trong MER."
+      ]
+    },
+    "Affiliate Commission Cost": {
+      "meaning": "Hoa hồng tiếp thị liên kết ghi âm.",
+      "rules": [
+        "Không phải doanh thu.",
+        "Không tự suy ra ảnh hưởng đến MER khi chưa xem định nghĩa Marketing Cost."
+      ]
+    },
+    "Total Product Sales": {
+      "meaning": "Doanh số sản phẩm theo measure; phạm vi có thể khác Total Sales.",
+      "rules": [
+        "Không đồng nhất Total Sales hoặc doanh thu thực nhận."
+      ]
+    },
+    "Avg. Units per Product": {
+      "meaning": "Số đơn vị bán trung bình trên mỗi sản phẩm.",
+      "rules": [
+        "Không chứng minh doanh số tập trung ở vài SKU hay phân phối đồng đều."
+      ]
+    }
+  },
+  "data_rules": {
+    "platform_applicability": {
+      "APPLICABLE": "Có dữ liệu khác 0 trên nền tảng.",
+      "NOT_APPLICABLE": "Cột không áp dụng cho nền tảng.",
+      "ALL_BLANK": "Toàn bộ giá trị trống.",
+      "UNKNOWN": "Chưa xác định."
+    },
+    "missing_values": [
+      "Một số null đã được thay bằng 0.",
+      "Không mặc định mọi giá trị 0 là kết quả thực tế.",
+      "Tham khảo data_profile trước khi so sánh nền tảng."
+    ],
+    "time_comparison": [
+      "Doanh thu và chi phí có thể sử dụng mốc ghi nhận khác nhau.",
+      "Không mặc định phí và doanh thu cùng tập đơn hàng.",
+      "Kiểm tra relationships và ý nghĩa cột ngày."
+    ]
+  },
+  "analysis_rules": [
+    "Phân tích dựa trên dữ liệu thực tế từ Power BI.",
+    "Không bịa số liệu hoặc đảo chiều so sánh.",
+    "Không suy luận lợi nhuận khi thiếu COGS.",
+    "Không khẳng định quan hệ nhân quả chỉ từ biến động.",
+    "So sánh PettyCare Shopee với PettyCare TikTok Shop; so sánh PetVui với Furrytail Pet.",
+    "Phân biệt quan sát, phép tính, giả thuyết và việc cần kiểm tra."
+  ]
+}

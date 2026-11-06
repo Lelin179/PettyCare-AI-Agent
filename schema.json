@@ -1,0 +1,1432 @@
+{
+  "PettyCare_Cost_Data": [
+    {
+      "column": "Platform",
+      "data_type": "Text"
+    },
+    {
+      "column": "Shop",
+      "data_type": "Text"
+    },
+    {
+      "column": "Report_Start_Date",
+      "data_type": "Date"
+    },
+    {
+      "column": "Report_End_Date",
+      "data_type": "Date"
+    },
+    {
+      "column": "Tổng_tiền_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Giá_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số_tiền_hoàn_lại",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Giảm_giá_và_trợ_giá",
+      "data_type": "Number"
+    },
+    {
+      "column": "Mã_ưu_đãi_do_Người_Bán_chịu",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_vận_chuyển_không_tính_trợ_giá",
+      "data_type": "Number"
+    },
+    {
+      "column": "Phí_vận_chuyển_Người_mua_trả",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_vận_chuyển_thực_tế",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_vận_chuyển_được_trợ_giá_từ_nền_tảng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_giao_dịch",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_hoa_hồng_của_sàn",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_Dịch_Vụ",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_xử_lý_giao_dịch",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_hoa_hồng_Tiếp_thị_liên_kết",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Thuế",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Thuế_GTGT",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Thuế_TNCN",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_vận_chuyển_trả_hàng_thực_tế",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Sản_phẩm_được_trợ_giá_từ_Shopee",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_dịch_vụ_hiển_thị_NTTD_từ_doanh_thu_đơn_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_vận_chuyển_được_hoàn_bởi_PiShip",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_dịch_vụ_PiShip",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Mã_ưu_đãi_Đồng_Tài_Trợ_do_Người_Bán_chịu",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tổng_thanh_toán_đã_chuyển",
+      "data_type": "Number"
+    },
+    {
+      "column": "Tổng_phụ_sau_giảm_giá_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tổng_phụ_trước_giảm_giá",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tổng_phụ_hoàn_tiền_trước_giảm_giá_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Khoản_hoàn_tiền_giảm_giá_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_vận_chuyển_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_vận_chuyển_của_khách_hàng_được_hoàn_lại",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Trợ_cấp_giao_hàng_không_thành_công",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Hoa_hồng_liên_kết_trước_thuế_TNCN_thuế_thu_nhập_cá_nhân",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Hoa_hồng_liên_kết_Quảng_cáo_cửa_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Hoa_hồng_của_Quảng_cáo_cửa_hàng_liên_kết_trước_thuế_TNCN",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Hoa_hồng_của_đối_tác_liên_kết",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Hoa_hồng_quảng_cáo_cửa_hàng_của_Đối_tác_liên_kết",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_dịch_vụ_SFP",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_dịch_vụ_Voucher_Xtra",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_xử_lý_đơn_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_dịch_vụ_Flash_Sale",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Điều_chỉnh",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Bồi_thường_do_vận_chuyển_kho_vận",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Bồi_thường_do_không_hài_lòng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Các_khoản_giảm_trừ_do_người_bán_chịu",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_thanh_toán_cho_Quảng_cáo_TikTok",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tổng_phí",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Month Year",
+      "data_type": "Text"
+    },
+    {
+      "column": "Month Sort",
+      "data_type": "Integer"
+    },
+    {
+      "column": "PlatformShopKey",
+      "data_type": "Text"
+    }
+  ],
+  "PettyCare_Marketing_Data": [
+    {
+      "column": "Platform",
+      "data_type": "Text"
+    },
+    {
+      "column": "Date",
+      "data_type": "Date"
+    },
+    {
+      "column": "Shop",
+      "data_type": "Text"
+    },
+    {
+      "column": "Chiến_dịch",
+      "data_type": "Text"
+    },
+    {
+      "column": "Loại_Dịch_vụ_Hiển_thị",
+      "data_type": "Text"
+    },
+    {
+      "column": "Phương_thức_đấu_thầu",
+      "data_type": "Text"
+    },
+    {
+      "column": "Ngày_bắt_đầu",
+      "data_type": "Date"
+    },
+    {
+      "column": "Số_lượt_xem",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_nhấp_vào_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "CTR",
+      "data_type": "Number"
+    },
+    {
+      "column": "Thêm_vào_giỏ_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tỷ_lệ_Thêm_vào_giỏ_hàng",
+      "data_type": "Number"
+    },
+    {
+      "column": "Lượt_chuyển_đổi",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tỷ_lệ_chuyển_đổi",
+      "data_type": "Number"
+    },
+    {
+      "column": "Chi_phí_cho_mỗi_lượt_chuyển_đổi",
+      "data_type": "Number"
+    },
+    {
+      "column": "Sản_phẩm_bán_ra",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Doanh_số",
+      "data_type": "Number"
+    },
+    {
+      "column": "Chi_phí",
+      "data_type": "Number"
+    },
+    {
+      "column": "ROAS",
+      "data_type": "Number"
+    },
+    {
+      "column": "ACOS",
+      "data_type": "Number"
+    },
+    {
+      "column": "Voucher_Amount",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Vouchered_Sales",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_xem_hiệu_quả_lượt_xem_3s",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Người_mua",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GPM",
+      "data_type": "Number"
+    },
+    {
+      "column": "Tỷ_lệ_Đặt_hàng",
+      "data_type": "Number"
+    },
+    {
+      "column": "Lượt_xem_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tên_mã_giảm_giá",
+      "data_type": "Text"
+    },
+    {
+      "column": "Loại_Voucher",
+      "data_type": "Text"
+    },
+    {
+      "column": "Nhận",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tỷ_lệ_sử_dụng",
+      "data_type": "Number"
+    },
+    {
+      "column": "Người_xem",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_Xem",
+      "data_type": "Integer"
+    },
+    {
+      "column": "CTOR",
+      "data_type": "Number"
+    },
+    {
+      "column": "Lượt_hiển_thị_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số_món_bán_ra",
+      "data_type": "Integer"
+    },
+    {
+      "column": "AOV",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Video",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Buổi_LIVE",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tổng_nội_dung_có_hàng_mẫu",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Nhà_sáng_tạo_trong_hoạt_động_cộng_tác",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Buổi_LIVE_có_doanh_số",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Video_có_doanh_số",
+      "data_type": "Integer"
+    },
+    {
+      "column": "PlatformShopKey",
+      "data_type": "Text"
+    },
+    {
+      "column": "Marketing_Type",
+      "data_type": "Text"
+    }
+  ],
+  "PettyCare_Product_Performance_Data": [
+    {
+      "column": "Date",
+      "data_type": "Date"
+    },
+    {
+      "column": "Platform",
+      "data_type": "Text"
+    },
+    {
+      "column": "Shop",
+      "data_type": "Text"
+    },
+    {
+      "column": "Mã_sản_phẩm",
+      "data_type": "Text"
+    },
+    {
+      "column": "Sản_phẩm",
+      "data_type": "Text"
+    },
+    {
+      "column": "Tình_trạng_sản_phẩm_hiện_tại",
+      "data_type": "Text"
+    },
+    {
+      "column": "Mã_phân_loại_hàng",
+      "data_type": "Text"
+    },
+    {
+      "column": "Tên_Phân_Loại",
+      "data_type": "Text"
+    },
+    {
+      "column": "Trạng_thái_phân_loại_sản_phẩm_hiện_tại",
+      "data_type": "Text"
+    },
+    {
+      "column": "SKU_phân_loại",
+      "data_type": "Text"
+    },
+    {
+      "column": "SKU_sản_phẩm",
+      "data_type": "Text"
+    },
+    {
+      "column": "Doanh_số_Đơn_đã_đặt_VND",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV",
+      "data_type": "Number"
+    },
+    {
+      "column": "Lượt_xem_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_nhấp_vào_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "CTR",
+      "data_type": "Number"
+    },
+    {
+      "column": "Tỷ_lệ_chuyển_đổi_đơn_Đơn_đã_đặt",
+      "data_type": "Number"
+    },
+    {
+      "column": "Tỷ_lệ_chuyển_đổi_đơn_Đơn_đã_xác_nhận",
+      "data_type": "Number"
+    },
+    {
+      "column": "Đơn_hàng_đã_đặt",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn_đã_xác_nhận",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Sản_phẩm_Đơn_đã_đặt",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Sản_phẩm_Đơn_đã_xác_nhận",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Người_mua_đã_đặt_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Người_mua_có_đơn_đã_xác_nhận",
+      "data_type": "Text"
+    },
+    {
+      "column": "Tỷ_lệ_chuyển_đổi_Đơn_đã_đặt",
+      "data_type": "Number"
+    },
+    {
+      "column": "Tỷ_lệ_chuyển_đổi_Đơn_đã_xác_nhận",
+      "data_type": "Number"
+    },
+    {
+      "column": "Doanh_thu_trên_mỗi_đơn_Đơn_đã_đặt_VND",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Doanh_thu_trên_mỗi_đơn_Đơn_đã_xác_nhận_VND",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_hiển_thị_sản_phẩm_duy_nhất",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_nhấp_sản_phẩm_duy_nhất",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_truy_cập_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_xem_trang_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số_lượng_khách_thoát_trang_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tỷ_lệ_thoát_Trang_sản_phẩm",
+      "data_type": "Number"
+    },
+    {
+      "column": "Lượt_click_từ_Trang_tìm_kiếm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_thích",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_truy_cập_sản_phẩm_Thêm_vào_giỏ_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Sản_phẩm_Thêm_vào_giỏ_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tỷ_lệ_chuyển_đổi_theo_lượt_thêm_vào_giỏ_hàng",
+      "data_type": "Number"
+    },
+    {
+      "column": "Tỷ_lệ_mua_lại_Đơn_đã_đặt",
+      "data_type": "Number"
+    },
+    {
+      "column": "Tỷ_lệ_đặt_hàng_lặp_lại_Đơn_hàng_đã_được_xác_nhận",
+      "data_type": "Number"
+    },
+    {
+      "column": "Số_ngày_trung_bình_mà_Người_mua_quay_lại_đặt_hàng_Đơn_đã_đặt",
+      "data_type": "Number"
+    },
+    {
+      "column": "Số_ngày_trung_bình_để_lặp_lại_đơn_hàng_Đơn_hàng_đã_được_xác_nhận",
+      "data_type": "Number"
+    },
+    {
+      "column": "Tỷ_lệ_mua_lại_đơn_đã_đặt_2",
+      "data_type": "Number"
+    },
+    {
+      "column": "GMV_nhờ_buổi_LIVE_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_LIVE_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_gián_tiếp_từ_buổi_LIVE_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_nhờ_video_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_video_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_gián_tiếp_từ_video_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_nhờ_nhà_sáng_tạo",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_nhờ_buổi_LIVE_của_nhà_sáng_tạo",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_LIVE_của_liên_kết",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_gián_tiếp_từ_buổi_LIVE_của_nhà_sáng_tạo",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_đến_từ_video_liên_kết",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_video_của_liên_kết",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_gián_tiếp_từ_video_của_nhà_sáng_tạo",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_thẻ_sản_phẩm_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn_hàng_SKU",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Sản_phẩm_bán_ra",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số_lượng_khách_hàng_ước_tính",
+      "data_type": "Integer"
+    },
+    {
+      "column": "AOV_đơn_hàng_SKU",
+      "data_type": "Number"
+    },
+    {
+      "column": "Lượt_hiển_thị_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_thêm_vào_giỏ",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tỷ_lệ_thêm_vào_giỏ",
+      "data_type": "Number"
+    },
+    {
+      "column": "CTOR_đơn_hàng_SKU",
+      "data_type": "Number"
+    },
+    {
+      "column": "CTR_độc_nhất",
+      "data_type": "Number"
+    },
+    {
+      "column": "Người_dùng_thêm_vào_giỏ_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tỷ_lệ_ATC_độc_nhất",
+      "data_type": "Number"
+    },
+    {
+      "column": "CTOR_độc_nhất_đơn_hàng_SKU",
+      "data_type": "Number"
+    },
+    {
+      "column": "GMV_bao_gồm_thuế",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Thuế",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_khi_có_TikTok_đồng_chi_trả",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Shipping_fees",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Hoàn_tiền",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số_món_đã_hoàn_tiền",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Khách_đã_được_hoàn_tiền",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_hiển_thị_sản_phẩm_trong_tab_Cửa_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_nhấp_vào_sản_phẩm_trong_tab_Cửa_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_nhấp_vào_sản_phẩm_độc_nhất_trong_tab_Cửa_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số_khách_hàng_ước_tính_từ_tab_Cửa_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "CTR_của_tab_Cửa_hàng",
+      "data_type": "Number"
+    },
+    {
+      "column": "CTOR_của_tab_Cửa_hàng_SKU",
+      "data_type": "Number"
+    },
+    {
+      "column": "GMV_của_tab_Cửa_hàng",
+      "data_type": "Number"
+    },
+    {
+      "column": "Số_món_bán_ra_từ_tab_Cửa_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_đến_từ_buổi_LIVE",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_đến_từ_video",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Trung_bình_số_nhà_sáng_tạo_đăng_nội_dung_mỗi_ngày",
+      "data_type": "Number"
+    },
+    {
+      "column": "Month Year",
+      "data_type": "Text"
+    },
+    {
+      "column": "Month Sort",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Month Start",
+      "data_type": "Date"
+    },
+    {
+      "column": "PlatformShopKey",
+      "data_type": "Text"
+    }
+  ],
+  "PettyCare_Profit_Cost_Data": [
+    {
+      "column": "Date",
+      "data_type": "Date"
+    },
+    {
+      "column": "Platform",
+      "data_type": "Text"
+    },
+    {
+      "column": "Shop",
+      "data_type": "Text"
+    },
+    {
+      "column": "Mã_giao_dịch",
+      "data_type": "Text"
+    },
+    {
+      "column": "Đơn_hàng_Sản_phẩm",
+      "data_type": "Text"
+    },
+    {
+      "column": "Mã_đơn_hàng",
+      "data_type": "Text"
+    },
+    {
+      "column": "Mã_Số_Thuế",
+      "data_type": "Text"
+    },
+    {
+      "column": "Mã_yêu_cầu_hoàn_tiền",
+      "data_type": "Text"
+    },
+    {
+      "column": "Mã_sản_phẩm",
+      "data_type": "Text"
+    },
+    {
+      "column": "Tên_sản_phẩm",
+      "data_type": "Text"
+    },
+    {
+      "column": "Thời_gian_tạo_đơn_hàng",
+      "data_type": "Date"
+    },
+    {
+      "column": "Thời_gian_quyết_toán_đơn_hàng",
+      "data_type": "Date"
+    },
+    {
+      "column": "Phương_thức_thanh_toán",
+      "data_type": "Text"
+    },
+    {
+      "column": "Loại_giao_dịch",
+      "data_type": "Text"
+    },
+    {
+      "column": "Sản_Phẩm_Bán_Chạy",
+      "data_type": "Text"
+    },
+    {
+      "column": "Tổng_số_tiền_quyết_toán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tổng_doanh_thu",
+      "data_type": "Number"
+    },
+    {
+      "column": "Số_tiền_hoàn_lại",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_vận_chuyển_Người_mua_trả",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_vận_chuyển_thực_tế",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Chiết_khấu_phí_vận_chuyển_của_nền_tảng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Mã_ưu_đãi_do_Người_Bán_chịu",
+      "data_type": "Text"
+    },
+    {
+      "column": "Phí_cố_định",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_Dịch_Vụ",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_xử_lý_giao_dịch",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_hoa_hồng_Tiếp_thị_liên_kết",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Thuế_GTGT",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Thuế_TNCN",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Người_mua",
+      "data_type": "Text"
+    },
+    {
+      "column": "Khách_thanh_toán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Transaction_Fee_Rate",
+      "data_type": "Number"
+    },
+    {
+      "column": "Phương_thức_thanh_toán_của_Người_mua",
+      "data_type": "Text"
+    },
+    {
+      "column": "Installment_Plan_if_applicable",
+      "data_type": "Text"
+    },
+    {
+      "column": "Đơn_vị_vận_chuyển",
+      "data_type": "Text"
+    },
+    {
+      "column": "Courier_Name",
+      "data_type": "Text"
+    },
+    {
+      "column": "Mã_voucher",
+      "data_type": "Text"
+    },
+    {
+      "column": "Giá_sản_phẩm_sau_khuyến_mãi",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tổng_phụ_trước_giảm_giá",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Mã_ưu_đãi_do_người_bán_chịu2",
+      "data_type": "Text"
+    },
+    {
+      "column": "Khoản_hoàn_tiền_giảm_giá_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tổng_phí",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_hoa_hồng_của_TikTok_Shop",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_vận_chuyển_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_vận_chuyển_của_khách_hàng_được_hoàn_lại",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Hoa_hồng_liên_kết",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Hoa_hồng_liên_kết_trước_thuế_TNCN_thuế_thu_nhập_cá_nhân",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Phí_dịch_vụ_SFP",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số_tiền_điều_chỉnh",
+      "data_type": "Integer"
+    },
+    {
+      "column": "ID_đơn_hàng_liên_quan",
+      "data_type": "Text"
+    },
+    {
+      "column": "Tiền_hoàn_của_khách",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Giảm_giá_của_nền_tảng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Hoàn_tiền_giảm_giá_của_nền_tảng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Trọng_lượng_kiện_hàng_ước_tính",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Trọng_lượng_kiện_hàng_được_tính_phí",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Order Created Month",
+      "data_type": "Text"
+    },
+    {
+      "column": "Month Start",
+      "data_type": "Date"
+    },
+    {
+      "column": "PlatformShopKey",
+      "data_type": "Text"
+    }
+  ],
+  "PettyCare_Sales_Data": [
+    {
+      "column": "Platform",
+      "data_type": "Text"
+    },
+    {
+      "column": "Shop",
+      "data_type": "Text"
+    },
+    {
+      "column": "Ngày",
+      "data_type": "Date"
+    },
+    {
+      "column": "Tổng_doanh_số_VND",
+      "data_type": "Number"
+    },
+    {
+      "column": "Doanh_số_không_bao_gồm_trợ_giá_bởi_Shopee",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tổng_số_đơn_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Doanh_số_trên_mỗi_đơn_hàng",
+      "data_type": "Number"
+    },
+    {
+      "column": "Lượt_nhấp_vào_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số_lượt_truy_cập",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tỷ_lệ_chuyển_đổi_đơn_hàng",
+      "data_type": "Number"
+    },
+    {
+      "column": "Đơn_đã_hủy",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Doanh_số_đơn_hủy",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn_đã_hoàn_trả_hoàn_tiền",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Doanh_số_các_đơn_Trả_hàng_Hoàn_tiền",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Khách_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số_món_bán_ra",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn_hàng_SKU",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tổng_doanh_thu",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_xem_trang",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tỷ_lệ_chuyển_đổi",
+      "data_type": "Number"
+    },
+    {
+      "column": "AOV",
+      "data_type": "Number"
+    },
+    {
+      "column": "GMV_trung_bình_ngày",
+      "data_type": "Number"
+    },
+    {
+      "column": "Lượt_hiển_thị_sản_phẩm",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_hiển_thị_sản_phẩm_độc_nhất",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Lượt_nhấp_độc_nhất",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_nhờ_buổi_LIVE_của_nhà_sáng_tạo",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_LIVE_của_nhà_sáng_tạo",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_gián_tiếp_từ_buổi_LIVE_của_nhà_sáng_tạo",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_nhờ_buổi_LIVE_của_tài_khoản_kết_nối",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_LIVE_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_gián_tiếp_từ_buổi_LIVE_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_đến_từ_video_liên_kết",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_video_của_nhà_sáng_tạo",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_gián_tiếp_từ_video_của_nhà_sáng_tạo",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_nhờ_video_của_tài_khoản_kết_nối",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_video_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV_gián_tiếp_từ_video_của_người_bán",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Month Year",
+      "data_type": "Text"
+    },
+    {
+      "column": "Month Sort",
+      "data_type": "Integer"
+    },
+    {
+      "column": "PlatformShopKey",
+      "data_type": "Text"
+    }
+  ],
+  "PettyCare_Promotion_Data": [
+    {
+      "column": "Date",
+      "data_type": "Date"
+    },
+    {
+      "column": "Platform",
+      "data_type": "Text"
+    },
+    {
+      "column": "Loại_khuyến_mãi",
+      "data_type": "Text"
+    },
+    {
+      "column": "Bán_hàng_đặt_hàng_VND",
+      "data_type": "Integer"
+    },
+    {
+      "column": "GMV",
+      "data_type": "Number"
+    },
+    {
+      "column": "Đơn_đặt_hàng_Đặt_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn_vị_được_bán_đặt_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn_vị_được_bán_đơn_đặt_hàng_được_xác_nhận",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Người_mua_đặt_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Người_mua_Đơn_đặt_hàng_được_xác_nhận",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Bán_hàng_cho_mỗi_người_mua_đặt_hàng_VND",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Bán_hàng_cho_mỗi_người_mua_đơn_đặt_hàng_được_xác_nhận_VND",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Bán_hàng_của_các_mặt_hàng_chính_đặt_hàng_VND",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Bán_hàng_của_các_mặt_hàng_chính_đơn_đặt_hàng_được_xác_nhận_VND",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn_vị_của_các_mặt_hàng_chính_được_bán_đặt_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn_vị_của_các_mặt_hàng_chính_được_bán_đơn_đặt_hàng_được_xác_nhận",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn_vị_của_các_mặt_hàng_bổ_sung_được_bán_đặt_hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn_vị_của_các_mặt_hàng_bổ_sung_được_bán_đơn_đặt_hàng_được_xác_nhận",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Bán_hàng_của_các_mặt_hàng_chính_cho_mỗi_người_mua_đặt_hàng_VND",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Doanh_số_bán_hàng_của_các_mặt_hàng_chính_cho_mỗi_người_mua_đơn_đặt_hàng_được_xác_nhận_VND",
+      "data_type": "Integer"
+    },
+    {
+      "column": "PlatformShopKey",
+      "data_type": "Text"
+    },
+    {
+      "column": "Shop",
+      "data_type": "Text"
+    },
+    {
+      "column": "GMV_trung_bình_khách",
+      "data_type": "Number"
+    },
+    {
+      "column": "Tên khuyến mãi",
+      "data_type": "Text"
+    },
+    {
+      "column": "Thời gian khuyến mãi",
+      "data_type": "Text"
+    },
+    {
+      "column": "Đơn hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số khách trung bình mỗi ngày",
+      "data_type": "Number"
+    },
+    {
+      "column": "Giá trị trung bình đơn (₫)",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số tiền giảm giá (₫)",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tỉ suất lợi nhuận",
+      "data_type": "Number"
+    },
+    {
+      "column": "Số món bán ra",
+      "data_type": "Text"
+    },
+    {
+      "column": "Tỷ lệ giảm giá trung bình",
+      "data_type": "Number"
+    },
+    {
+      "column": "Marketing Type",
+      "data_type": "Text"
+    },
+    {
+      "column": "Chi phí",
+      "data_type": "Integer"
+    },
+    {
+      "column": "ROI",
+      "data_type": "Number"
+    }
+  ],
+  "Calendar": [
+    {
+      "column": "Date",
+      "data_type": "Date"
+    },
+    {
+      "column": "Year",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Month",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Month Year",
+      "data_type": "Text"
+    },
+    {
+      "column": "Month Sort",
+      "data_type": "Integer"
+    }
+  ],
+  "PlatformShop": [
+    {
+      "column": "PlatformShopKey",
+      "data_type": "Text"
+    },
+    {
+      "column": "Platform",
+      "data_type": "Text"
+    },
+    {
+      "column": "Shop",
+      "data_type": "Text"
+    }
+  ],
+  "Product_Name": [
+    {
+      "column": "Mã_sản_phẩm",
+      "data_type": "Text"
+    },
+    {
+      "column": "Sản_phẩm",
+      "data_type": "Text"
+    },
+    {
+      "column": "Tên_sản_phẩm",
+      "data_type": "Text"
+    }
+  ],
+  "Marketing Type": [
+    {
+      "column": "Marketing Type",
+      "data_type": "Text"
+    }
+  ],
+  "Tiktok_Promotion": [
+    {
+      "column": "Shop ",
+      "data_type": "Text"
+    },
+    {
+      "column": "Platform",
+      "data_type": "Text"
+    },
+    {
+      "column": "Date",
+      "data_type": "Date"
+    },
+    {
+      "column": "Tên khuyến mãi",
+      "data_type": "Text"
+    },
+    {
+      "column": "Thời gian khuyến mãi",
+      "data_type": "Text"
+    },
+    {
+      "column": "GMV",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Đơn hàng",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số khách trung bình mỗi ngày",
+      "data_type": "Number"
+    },
+    {
+      "column": "Giá trị trung bình đơn (₫)",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Số tiền giảm giá (₫)",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tỉ suất lợi nhuận",
+      "data_type": "Number"
+    },
+    {
+      "column": "Số món bán ra",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Tỷ lệ giảm giá trung bình",
+      "data_type": "Number"
+    },
+    {
+      "column": "GMV trung bình/khách (₫)",
+      "data_type": "Integer"
+    },
+    {
+      "column": "Marketing Type",
+      "data_type": "Text"
+    },
+    {
+      "column": "PlatformShopKey",
+      "data_type": "Text"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+
+# API Keys và thông tin đăng nhập
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Môi trường Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Dữ liệu và lịch sử truy vấn
+*.csv
+!data_profile.csv
+*.xlsx
+*.xls
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.insight_cache/
+insights_cache.json
+
+# File tạm
+.DS_Store
