@@ -694,7 +694,7 @@ with st.sidebar:
 
     with col1:
 
-        st.image("logo.png", width=55)
+        st.image("Logo.png", width=55)
 
 
 
