@@ -55,10 +55,14 @@
   },
   "metrics": {
     "Total Revenue": {
-      "meaning": "Doanh thu theo measure Total Revenue từ PettyCare_Profit_Cost_Data.",
+      "meaning": "Chỉ số doanh thu đang tạm ngừng sử dụng do dữ liệu mã đơn hàng TikTok Shop bị lỗi hoặc thiếu.",
+      "status": "UNRELIABLE",
       "rules": [
-        "Không đồng nhất với Total Sales hoặc Amount Received.",
-        "Không thay bằng Tổng_tiền_sản_phẩm của PettyCare_Cost_Data."
+        "Không sử dụng Total Revenue để tạo DAX, tính toán hoặc phân tích.",
+        "Không sử dụng cột Tổng_doanh_thu của PettyCare_Revenue_Data để thay thế.",
+        "Không sử dụng các measure phụ thuộc vào Total Revenue.",
+        "Ưu tiên Total Sales khi đánh giá quy mô bán hàng.",
+        "Nếu người dùng hỏi Total Revenue, thông báo rằng chỉ số này chưa đáng tin cậy do lỗi dữ liệu."
       ]
     },
     "Total Sales": {
@@ -183,6 +187,7 @@
     "Không suy luận lợi nhuận khi thiếu COGS.",
     "Không khẳng định quan hệ nhân quả chỉ từ biến động.",
     "So sánh PettyCare Shopee với PettyCare TikTok Shop; so sánh PetVui với Furrytail Pet.",
-    "Phân biệt quan sát, phép tính, giả thuyết và việc cần kiểm tra."
+    "Phân biệt quan sát, phép tính, giả thuyết và việc cần kiểm tra.",
+    "Không sử dụng Total Revenue trong phân tích do vấn đề chất lượng dữ liệu mã đơn hàng TikTok Shop."
   ]
 }
