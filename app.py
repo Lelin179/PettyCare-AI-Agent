@@ -31,7 +31,7 @@ import streamlit.components.v1 as components
 
 
 
-st.set_page_config(page_title="PettyCare | Analytics & AI", page_icon="logo.png", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="PettyCare | Analytics & AI", page_icon="Logo.png", layout="wide", initial_sidebar_state="expanded")
 
 
 
@@ -694,7 +694,7 @@ with st.sidebar:
 
     with col1:
 
-        st.image("logo.png", width=55)
+        st.image("Logo.png", width=55)
 
 
 
@@ -746,7 +746,7 @@ import base64
 
 
 
-with open("logo.png", "rb") as f:
+with open("Logo.png", "rb") as f:
 
     logo_base64 = base64.b64encode(f.read()).decode()
 
