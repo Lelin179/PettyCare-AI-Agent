@@ -28,6 +28,9 @@ from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
 import streamlit as st
 
 import streamlit.components.v1 as components
+import threading
+
+AI_CAPTURE_LOCK = threading.RLock()
 
 
 
@@ -378,12 +381,11 @@ def get_agent():
 
 
 def run_capture(fn, *args, **kwargs):
-
     output = io.StringIO()
 
-    with contextlib.redirect_stdout(output):
-
-        result = fn(*args, **kwargs)
+    with AI_CAPTURE_LOCK:
+        with contextlib.redirect_stdout(output):
+            result = fn(*args, **kwargs)
 
     return result, output.getvalue()
 
