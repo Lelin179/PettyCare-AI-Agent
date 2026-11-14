@@ -555,6 +555,64 @@ def execute_insight_query(metadata, filters):
     return dax, rows
 
 
+def validate_dax_columns(dax):
+    """Check qualified column references against schema.json before Power BI.
+
+    Ignore DAX double-quoted strings and comments (comments are disallowed
+    elsewhere); distinguish [Measure] from Table[Column]. This is a conservative
+    metadata check, not a full DAX parser or relationship validator.
+    """
+    # Preserve offsets while blanking string literals, including escaped quotes.
+    masked = list(dax)
+    i = 0
+    while i < len(dax):
+        if dax[i] == '"':
+            start = i
+            i += 1
+            while i < len(dax):
+                if dax[i] == '"':
+                    if i + 1 < len(dax) and dax[i + 1] == '"':
+                        i += 2
+                        continue
+                    i += 1
+                    break
+                i += 1
+            masked[start:i] = ' ' * (i - start)
+        else:
+            i += 1
+    source = ''.join(masked)
+    # Only qualified references: 'Table'[Column] or Table[Column].
+    pattern = re.compile(r"(?<![\w'])('(?:[^']|'')+'|[A-Za-z_][A-Za-z_0-9]*)\s*\[([^\]]+(?:\]\][^\]]+)*)\]")
+    invalid = []
+    for match in pattern.finditer(source):
+        raw_table, raw_col = match.groups()
+        table = raw_table[1:-1].replace("''", "'") if raw_table.startswith("'") else raw_table
+        col = raw_col.replace(']]', ']')
+        if table not in schema:
+            invalid.append(f'{table}[{col}] (bảng không tồn tại)')
+            continue
+        cols = schema[table]
+        if isinstance(cols, dict):
+            cols = cols.get('columns', cols.get('Columns', list(cols)))
+        names = set()
+        for entry in cols:
+            if isinstance(entry, str):
+                names.add(entry)
+            elif isinstance(entry, dict):
+                for key in ('name', 'Name', 'column_name', 'columnName', 'ColumnName', 'COLUMN_NAME', 'column', 'Column'):
+                    if isinstance(entry.get(key), str):
+                        names.add(entry[key])
+                        break
+        # Qualified measures can be written as 'MeasureTable'[MeasureName].
+        # Do not mistake these for missing columns.
+        if col not in names and not (col in measure_lookup and measure_lookup[col].get('table') == table):
+            invalid.append(f'{table}[{col}] (cột không có trong schema.json)')
+    if invalid:
+        raise ValueError('DAX_COLUMN_ERROR: ' + '; '.join(dict.fromkeys(invalid)) +
+                         '. Chọn đúng tên cột từ metadata; không tự tạo tên cột.')
+    return dax
+
+
 def validate_dax(dax):
 
     if not re.match(r'^\s*EVALUATE\b', dax, re.I):
@@ -579,6 +637,7 @@ def validate_dax(dax):
 
         raise ValueError(f'Bảng không tồn tại: {unknown}')
 
+    validate_dax_columns(dax)
     return dax
 
 def extract_rows(result):
@@ -1135,6 +1194,7 @@ Quy tắc:
 - Nếu câu hỏi có năm cụ thể, bắt buộc đặt FILTER(Calendar, Calendar[Year] = năm) làm đối số lọc CẤP CAO của SUMMARIZECOLUMNS, TRƯỚC các cặp "Tên KPI", [Measure]. Không chỉ đặt Calendar[Year] trong CALCULATE từng KPI.
 - Nếu hỏi một KPI tổng hợp, KHÔNG nhóm Calendar[Month Sort] hay Calendar[Year] nếu không cần: trả về một dòng KPI tổng hợp cho toàn kỳ. Chỉ nhóm tháng khi hỏi xu hướng/theo tháng. Không cộng hoặc lấy trung bình AOV/MER của các tháng; dùng measure trên toàn phạm vi lọc.
 - Với câu hỏi nối tiếp như "vậy còn TikTok?", giữ phạm vi thời gian và KPI từ ngữ cảnh trước, chỉ thay nền tảng.
+- Nếu KPI không tồn tại và không đủ dữ liệu để tính (ví dụ lợi nhuận ròng thiếu COGS), KHÔNG bịa measure. Trả JSON với "measures": [], "tables": [], "dax": ""; hệ thống sẽ giải thích giới hạn dữ liệu.
 - Chọn KPI/measure đúng nghĩa và các cột nhóm/lọc; không tự chọn riêng một
   nền tảng khi câu hỏi không yêu cầu.
 - Nếu hỏi xu hướng/tăng có đi kèm tăng: BẮT BUỘC dùng Calendar[Month Sort]
@@ -1149,7 +1209,8 @@ Quy tắc:
   từng measure vì có thể làm mất filter Platform/Shop của báo cáo.
 - Nếu so sánh shop chính, lọc Shop PettyCare và nhóm theo Platform khi phù hợp.
 - SUMMARIZECOLUMNS dùng cột nhóm trực tiếp, bộ lọc FILTER(table, ...).
-- Không dùng cột nhiều giá trị làm scalar trong IF/RETURN.
+- Không đưa PlatformShop[Platform] hoặc PlatformShop[Shop] trực tiếp vào ROW/IF/RETURN như scalar; dùng FILTER(...) trong SUMMARIZECOLUMNS để lọc, hoặc nhóm cột khi cần phân rã.
+- Với một shop, một sàn và một năm được nêu rõ: lọc cả Year, Platform, Shop ở cấp SUMMARIZECOLUMNS rồi tính các measures được hỏi, không dùng cột Platform/Shop làm giá trị KPI.
 - Không suy đoán nguyên nhân hay lợi nhuận khi thiếu dữ liệu.
 - Trả về JSON hợp lệ, không markdown: {{"measures":["tên measure"],
   "tables":["tên bảng"], "dax":"EVALUATE ..."}}.
@@ -1187,6 +1248,8 @@ Quy tắc:
     unknown = [x for x in names if x not in measure_lookup] + [x for x in tables if x not in schema]
     if unknown:
         raise ValueError(f'AI sử dụng metadata không tồn tại: {unknown[:8]}')
+    if not names and not dax.strip():
+        raise ValueError('UNSUPPORTED_METRIC')
     if not names or not dax.strip():
         raise ValueError('AI chưa xác định được measure hoặc DAX.')
     # Expand measure dependencies to include actual definitions in repair prompts.
@@ -1243,6 +1306,45 @@ def _top_level_dax_arguments(dax):
                 start = i + 1
         i += 1
     raise ValueError('DAX_SCOPE_ERROR: SUMMARIZECOLUMNS chưa đóng ngoặc.')
+
+
+def ensure_top_level_year_filter(dax, question):
+    """Add a missing shared year filter to SUMMARIZECOLUMNS without changing KPI logic.
+
+    Only handles one explicit year and an existing SUMMARIZECOLUMNS query.
+    Other shapes remain subject to the normal validator and AI repair.
+    """
+    years = set(re.findall(r'(?<!\d)20\d{2}(?!\d)', question))
+    if len(years) != 1:
+        return dax
+    year = next(iter(years))
+    other = set(re.findall(
+        r"(?:'Calendar'|Calendar)\s*\[\s*Year\s*\]\s*=\s*(20\d{2})\b", dax, re.I
+    )) - {year}
+    if other:
+        return dax  # Let scope validation report contradictory years.
+    args = _top_level_dax_arguments(dax)
+    if not args:
+        return dax
+    pred = re.compile(r"(?:'Calendar'|Calendar)\s*\[\s*Year\s*\]\s*=\s*" + year + r"\b", re.I)
+    first_output = next((i for i, arg in enumerate(args)
+                         if re.fullmatch(r'"(?:[^"]|"")*"', arg)), len(args))
+    if any(re.match(r'^FILTER\s*\(', arg, re.I) and pred.search(arg)
+           for arg in args[:first_output]):
+        return dax
+    if 'Calendar' not in schema or not any(
+        (c.get('name') if isinstance(c, dict) else str(c)) == 'Year'
+        for c in schema['Calendar']
+    ):
+        return dax
+    match = re.search(r'\bSUMMARIZECOLUMNS\s*\(', dax, re.I)
+    if not match:
+        return dax
+    # Put the filter first; SUMMARIZECOLUMNS accepts filterTable arguments
+    # before named measure expressions. This scopes all selected measures.
+    filter_arg = f"FILTER(ALL('Calendar'[Year]), 'Calendar'[Year] = {year})"
+    print(f'[DAX scope] Tự thêm bộ lọc năm {year} ở cấp SUMMARIZECOLUMNS.', flush=True)
+    return dax[:match.end()] + '\n    ' + filter_arg + ', ' + dax[match.end():]
 
 
 def validate_query_scope(dax, question):
@@ -1340,12 +1442,69 @@ def validate_general_assessment(dax, rows, question):
         print('[Assessment] Thiếu một năm so sánh trong dữ liệu trả về; AI phải nêu giới hạn.', flush=True)
 
 
+def _explicit_chat_scope(question):
+    """Extract only unambiguous scope for safe DAX recovery; never guess."""
+    q = unicodedata.normalize('NFD', question.lower())
+    q = ''.join(c for c in q if unicodedata.category(c) != 'Mn').replace('đ', 'd')
+    years = set(re.findall(r'(?<!\d)20\d{2}(?!\d)', q))
+    if len(years) != 1:
+        return None
+    platforms = [p for p, aliases in (
+        ('Shopee', ('shopee',)), ('TikTok Shop', ('tiktok', 'tik tok'))
+    ) if any(a in q for a in aliases)]
+    shops = [name for name, aliases in (
+        ('PettyCare', ('pettycare',)), ('PetVui', ('petvui',)),
+        ('Furrytail Pet', ('furrytail',))
+    ) if any(a in q for a in aliases)]
+    if len(platforms) != 1 or len(shops) != 1:
+        return None
+    return {'year': int(next(iter(years))), 'platform': platforms[0], 'shop': shops[0]}
+
+
+def _build_chat_scope_recovery(question, metadata):
+    """Rebuild a simple aggregate query using AI-selected measures, not fixed KPIs.
+
+    Only for questions with one explicit year/platform/shop. No fallback for
+    comparison, trend, ranking or broad questions, where grouping is essential.
+    """
+    scope = _explicit_chat_scope(question)
+    if not scope or needs_monthly_chat(question) or general_business_assessment(question):
+        return None
+    q = unicodedata.normalize('NFD', question.lower())
+    q = ''.join(c for c in q if unicodedata.category(c) != 'Mn')
+    if any(word in q for word in ('so sanh', 'top ', 'nhieu nhat', 'it nhat', 'xep hang',
+                                  'tung ', 'theo san pham', 'theo nen tang', 'theo shop')):
+        return None
+    names = list(dict.fromkeys(metadata.get('selected_kpis', [])))
+    if not names or any(name not in measure_lookup for name in names):
+        return None
+    # Fail closed if the real model lacks any required dimension column.
+    for table, col in (('Calendar', 'Year'), ('PlatformShop', 'Platform'), ('PlatformShop', 'Shop')):
+        columns = schema.get(table, [])
+        available = [c.get('name') if isinstance(c, dict) else c for c in columns]
+        if col not in available:
+            return None
+    platform = scope['platform'].replace('"', '""')
+    shop = scope['shop'].replace('"', '""')
+    args = [
+        f"FILTER(ALL('Calendar'[Year]), 'Calendar'[Year] = {scope['year']})",
+        f'FILTER(ALL(\'PlatformShop\'[Platform]), \'PlatformShop\'[Platform] = "{platform}")',
+        f'FILTER(ALL(\'PlatformShop\'[Shop]), \'PlatformShop\'[Shop] = "{shop}")',
+    ]
+    for name in names[:5]:
+        args.extend(['"' + name.replace('"', '""') + '"',
+                     '[' + name.replace(']', ']]') + ']'])
+    return 'EVALUATE\nSUMMARIZECOLUMNS(\n    ' + ',\n    '.join(args) + '\n)'
+
+
 def execute_planned_dax(question, dax, metadata):
     """Check monthly grain before every Power BI query, including repaired DAX."""
     for attempt in range(1,4):
         try:
             dax = normalize_dax_response(dax)
             validate_dax(dax)
+            if not general_business_assessment(question):
+                dax = ensure_top_level_year_filter(dax, question)
             validate_monthly_chat(question,dax)
             if not general_business_assessment(question):
                 validate_explicit_year_scope(dax, question)
@@ -1366,7 +1525,7 @@ def execute_planned_dax(question, dax, metadata):
             append_dax_log(question,attempt,dax,error)
             if attempt>=3:
                 raise ValueError(f'DAX không đạt kiểm tra hoặc thực thi sau {attempt} lần: {error[:700]}') from exc
-            if 'MONTHLY_GRAIN_ERROR' not in error and 'DAX_SCOPE_ERROR' not in error and 'ASSESSMENT_SCOPE_ERROR' not in error and not any(x in error.lower() for x in
+            if 'DAX_COLUMN_ERROR' not in error and 'MONTHLY_GRAIN_ERROR' not in error and 'DAX_SCOPE_ERROR' not in error and 'ASSESSMENT_SCOPE_ERROR' not in error and not any(x in error.lower() for x in
                 ('datasetexecutequerieserror','analysisserviceserrorcode','dax','column','measure','syntax','query (')):
                 raise
             print(f'[DAX repair] Lần {attempt}: {error[:350]}',flush=True)
@@ -1377,6 +1536,23 @@ def execute_planned_dax(question, dax, metadata):
                 dax = build_assessment_fallback_dax(metadata, question)
                 print('[Assessment] Dựng truy vấn đối chiếu theo Year/Platform từ KPI AI chọn.', flush=True)
                 continue
+            platform_scalar_error = ('single value for column' in error.lower()
+                                     and ('platform' in error.lower() or 'shop' in error.lower()))
+            if platform_scalar_error:
+                # Deterministic recovery once, using the measures chosen by AI.
+                # Do not bypass the existing validators or execute arbitrary columns.
+                if attempt == 1:
+                    recovery = _build_chat_scope_recovery(question, metadata)
+                    if recovery and recovery.strip() != dax.strip():
+                        print('[DAX recovery] Dựng lại bộ lọc Year/Platform/Shop từ phạm vi rõ ràng.', flush=True)
+                        dax = recovery
+                        continue
+                error += (' Không dùng PlatformShop[Platform] hoặc [Shop] như scalar trực tiếp trong ROW/IF/RETURN. '
+                          'Dùng FILTER(ALL(PlatformShop[Platform]), PlatformShop[Platform] = giá trị) '
+                          'và FILTER(ALL(PlatformShop[Shop]), PlatformShop[Shop] = giá trị) '
+                          'làm đối số cấp cao SUMMARIZECOLUMNS; chỉ đưa measures vào cặp tên/KPI.')
+            if 'DAX_COLUMN_ERROR' in error:
+                error += ' Chỉ dùng cột thực sự có trong metadata; kiểm tra tên cột Product_Name và bảng liên quan. Không đổi sang tên đoán mò.'
             if 'DAX_SCOPE_ERROR' in error:
                 error += ' Đưa FILTER(Calendar, Calendar[Year] = năm yêu cầu) vào đối số cấp cao SUMMARIZECOLUMNS, trước các cặp KPI. Không chỉ lọc bên trong CALCULATE từng measure.'
             if needs_monthly_chat(question):
@@ -1424,10 +1600,50 @@ def validate_explicit_year_scope(dax, question):
         raise ValueError(f'DAX_SCOPE_ERROR: DAX chứa điều kiện năm mâu thuẫn: {sorted(other_years)}.')
 
 
+def explain_unavailable_metric(question, unknown_names=None):
+    """Explain unsupported KPIs without fabricating a DAX measure or a number."""
+    q = unicodedata.normalize('NFD', question.lower())
+    q = ''.join(c for c in q if unicodedata.category(c) != 'Mn').replace('đ', 'd')
+    missing = [str(x) for x in (unknown_names or [])]
+    missing_lower = ' '.join(missing).lower()
+    if any(k in q for k in ('loi nhuan', 'lai rong', 'net profit', 'gross profit')) or any(
+        k in missing_lower for k in ('profit', 'net income', 'gross margin')
+    ):
+        return ('Hiện hệ thống chưa đủ dữ liệu để xác định lợi nhuận của PettyCare '
+                'trong phạm vi được hỏi. Dữ liệu hiện có chưa bao gồm đầy đủ giá vốn '
+                'hàng bán (COGS) và các khoản chi phí cần thiết để tính lợi nhuận chính xác. '
+                'Có thể xem doanh số, chi phí marketing và chi phí nền tảng riêng biệt, '
+                'nhưng không thể coi phần chênh lệch giữa chúng là lợi nhuận ròng.')
+    labels = ', '.join(missing[:3]) if missing else 'chỉ số được hỏi'
+    return (f'Hiện chưa thể cung cấp {labels} vì chưa tìm thấy chỉ số tương ứng '
+            'trong Power BI Semantic Model. Hệ thống cũng chưa xác minh được '
+            'đầy đủ dữ liệu và công thức cần thiết để tự tính chỉ số này, '
+            'nên sẽ không đưa ra con số ước đoán. Bạn có thể hỏi các chỉ số '
+            'hiện có hoặc bổ sung dữ liệu và định nghĩa KPI tương ứng.')
+
+
 def _ask_with_ai(question, history=None):
     print('\n[1/3] AI đọc mô hình dữ liệu, lập kế hoạch và tạo DAX...', flush=True)
     scoped_question = resolve_followup_question(question, history)
-    dax, metadata = plan_chat_dax(scoped_question, history=history)
+    try:
+        dax, metadata = plan_chat_dax(scoped_question, history=history)
+    except ValueError as exc:
+        # Only convert a missing-metadata planning error to an explanatory answer.
+        # Do not hide unrelated syntax, API, or data errors.
+        message = str(exc)
+        prefix = 'AI sử dụng metadata không tồn tại:'
+        if message == 'UNSUPPORTED_METRIC':
+            return explain_unavailable_metric(scoped_question)
+        if message.startswith(prefix):
+            import ast
+            try:
+                unknown = ast.literal_eval(message[len(prefix):].strip())
+                if not isinstance(unknown, list):
+                    unknown = []
+            except (SyntaxError, ValueError):
+                unknown = []
+            return explain_unavailable_metric(scoped_question, unknown)
+        raise
     print('\n[2/3] Python kiểm tra DAX và truy vấn Power BI...', flush=True)
     dax, rows = execute_planned_dax(scoped_question, dax, metadata)
     print('\n[3/3] AI phân tích số liệu...', flush=True)
